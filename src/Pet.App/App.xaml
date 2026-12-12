@@ -1,0 +1,13 @@
+<Application x:Class="Pet.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Bg" Color="#121016"/>
+        <SolidColorBrush x:Key="Panel" Color="#1D1A26"/>
+        <SolidColorBrush x:Key="Accent" Color="#FF7A00"/>
+        <SolidColorBrush x:Key="Pink" Color="#FF7EB6"/>
+        <SolidColorBrush x:Key="TextMain" Color="#F5F1FF"/>
+        <SolidColorBrush x:Key="TextDim" Color="#A79FC0"/>
+    </Application.Resources>
+</Application>
