@@ -1,0 +1,8 @@
+{
+  "id": "morning",
+  "steps": [
+    { "action": "command", "arg": "open youtube" },
+    { "action": "wait", "arg": "1" },
+    { "action": "command", "arg": "what time is it" }
+  ]
+}
