@@ -23,9 +23,11 @@ Right-click pet → Settings → Gemini → paste free key from Google AI Studio
 Ctrl+Alt+Space, talk.
 
 ## Assets note
-Character PNG frames are not in this MVP commit (binary assets).
-Place `Assets/pet.png` and `Assets/Character/{Idle,Listening,Speaking,Working}/frame_00.png`
-under `src/Pet.App/Assets/` — see docs/CHARACTER-3D.md.
+Avatar image + animation videos live in `assets/avatar/`. The app itself uses
+`src/Pet.App/Assets/pet.png` (still image) and PNG frames in
+`src/Pet.App/Assets/Character/{Idle,Working}/` extracted from those videos at
+12fps. Listening/Speaking fall back to Idle frames until their videos exist.
+See docs/CHARACTER-3D.md.
 
 ## Docs
 - docs/API-GUIDE.md — where to get free API keys

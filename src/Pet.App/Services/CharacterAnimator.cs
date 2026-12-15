@@ -9,7 +9,10 @@ namespace Pet.App.Services;
 /// 12fps — real-time VRM/WebView2 is too risky/heavy for owner's PC first.
 /// Frames live in Assets/Character/{Idle,Listening,Speaking,Working}/*.png
 /// next to the exe, or %AppData%\pet\Character\{state}\*.png.
-/// No frames yet = overlay falls back to Assets/pet.png + transform motion.
+/// Idle + Working frames are extracted from the avatar animation videos in
+/// assets/avatar/ (pet-idle.mp4 / pet-working.mp4, 12fps). Listening and
+/// Speaking have no video yet, so they fall back to the Idle frames.
+/// No frames at all = overlay falls back to Assets/pet.png + transform motion.
 /// </summary>
 public enum PetState { Idle, Listening, Speaking, Working }
 
@@ -18,7 +21,13 @@ public sealed class CharacterAnimator
     private readonly Dictionary<PetState, List<BitmapImage>> _frames = new();
     private int _index;
     public PetState State { get; private set; } = PetState.Idle;
-    public bool HasFrames => _frames.TryGetValue(State, out var f) && f.Count > 0;
+    public bool HasFrames => FramesFor(State).Count > 0;
+
+    /// <summary>Frames for a state, falling back to Idle when the state has none yet.</summary>
+    private List<BitmapImage> FramesFor(PetState state) =>
+        _frames.TryGetValue(state, out var f) && f.Count > 0
+            ? f
+            : _frames.TryGetValue(PetState.Idle, out var idle) ? idle : new List<BitmapImage>();
 
     public CharacterAnimator() => Load();
 
@@ -64,10 +73,11 @@ public sealed class CharacterAnimator
         _index = 0;
     }
 
-    /// <summary>Next frame at 12fps, or null when this state has no frames yet.</summary>
+    /// <summary>Next frame at 12fps (Idle fallback), or null when no frames exist at all.</summary>
     public BitmapImage? NextFrame()
     {
-        if (!_frames.TryGetValue(State, out var frames) || frames.Count == 0) return null;
+        var frames = FramesFor(State);
+        if (frames.Count == 0) return null;
         var frame = frames[_index % frames.Count];
         _index++;
         return frame;
