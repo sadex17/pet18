@@ -26,7 +26,8 @@ Ctrl+Alt+Space, talk.
 Avatar image + animation videos live in `assets/avatar/`. The app itself uses
 `src/Pet.App/Assets/pet.png` (still image) and PNG frames in
 `src/Pet.App/Assets/Character/{Idle,Working}/` extracted from those videos at
-12fps. Listening/Speaking fall back to Idle frames until their videos exist.
+12fps; `Character/{Speaking,Listening}/` hold the approved speaking pose and
+loved listening paw pose frames. Any state without frames falls back to Idle.
 See docs/CHARACTER-3D.md.
 
 ## Docs

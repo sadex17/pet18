@@ -10,8 +10,9 @@ namespace Pet.App.Services;
 /// Frames live in Assets/Character/{Idle,Listening,Speaking,Working}/*.png
 /// next to the exe, or %AppData%\pet\Character\{state}\*.png.
 /// Idle + Working frames are extracted from the avatar animation videos in
-/// assets/avatar/ (pet-idle.mp4 / pet-working.mp4, 12fps). Listening and
-/// Speaking have no video yet, so they fall back to the Idle frames.
+/// assets/avatar/ (pet-idle.mp4 / pet-working.mp4, 12fps). Speaking and
+/// Listening use the approved pose frames; any state without frames falls
+/// back to Idle.
 /// No frames at all = overlay falls back to Assets/pet.png + transform motion.
 /// </summary>
 public enum PetState { Idle, Listening, Speaking, Working }
